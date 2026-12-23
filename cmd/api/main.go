@@ -28,6 +28,11 @@ func main() {
 	}
 	api := http.NewServeMux()
 	auth.RegisterAdmin(api, db)
+	key := os.Getenv("OTP_SECRET")
+	if len(key) < 32 || key == token {
+		log.Fatal("Set a separate OTP_SECRET of at least 32 bytes")
+	}
+	auth.RegisterOTP(api, db, []byte(key))
 	srv := &http.Server{
 		Addr:              ":8080",
 		Handler:           server.New(db, api, token),
