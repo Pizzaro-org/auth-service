@@ -1,0 +1,2 @@
+image: pizzaro/auth-service:5e50813734c6
+secretName: app-auth-service
