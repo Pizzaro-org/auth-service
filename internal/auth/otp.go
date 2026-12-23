@@ -24,6 +24,7 @@ func validEmail(s string) bool {
 }
 
 func RegisterOTP(mux *http.ServeMux, db *sql.DB, key []byte) {
+	registerVerification(mux, db, key)
 	mux.HandleFunc("POST /api/auth/otp/issue", func(w http.ResponseWriter, r *http.Request) {
 		var in struct{ Email string }
 		if !decode(r, &in) || !validEmail(in.Email) {
