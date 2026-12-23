@@ -1,2 +1,2 @@
-image: pizzaro/auth-service:5e50813734c6
+image: ghcr.io/pizzaro-org/auth-service:sha-79fc3d23eac84f8cfd6749a37fb36b501b420926
 secretName: app-auth-service
